@@ -1,0 +1,420 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.92);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(34, 211, 238, 0.1), transparent 22%),
+    radial-gradient(circle at 80% 15%, rgba(217, 70, 239, 0.12), transparent 20%),
+    radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.08), transparent 28%),
+    linear-gradient(135deg, #020617 0%, #030712 28%, #0a0f1f 55%, #030712 100%);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --crm-bg: #030712;
+  --crm-panel: rgba(2, 6, 23, 0.55);
+  --crm-panel-strong: rgba(2, 6, 23, 0.8);
+  --crm-border: rgba(34, 211, 238, 0.12);
+  --crm-border-strong: rgba(34, 211, 238, 0.24);
+  --crm-text: #e5eefb;
+  --crm-muted: #8aa0b8;
+  --crm-cyan: #22d3ee;
+  --crm-fuchsia: #d946ef;
+  --crm-violet: #8b5cf6;
+  --crm-blue: #3b82f6;
+  --crm-success: #34d399;
+  --crm-danger: #fb7185;
+  --crm-warning: #fbbf24;
+  --crm-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #020617;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--crm-text);
+  background:
+    linear-gradient(rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at top left, rgba(34, 211, 238, 0.08), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(217, 70, 239, 0.09), transparent 22%),
+    linear-gradient(135deg, #020617 0%, #030712 30%, #0b1120 65%, #030712 100%);
+  background-size: 44px 44px, 44px 44px, auto, auto, auto;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 2px,
+      transparent 6px
+    );
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+  z-index: 0;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.08), transparent 18%),
+    radial-gradient(circle at 80% 30%, rgba(217, 70, 239, 0.08), transparent 16%),
+    radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.06), transparent 18%);
+  filter: blur(22px);
+  z-index: 0;
+}
+
+a {
+  color: var(--crm-cyan);
+  text-decoration: none;
+  transition: color 160ms ease, opacity 160ms ease;
+}
+
+a:hover {
+  color: #7dd3fc;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.35) rgba(255, 255, 255, 0.04);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0.55),
+    rgba(139, 92, 246, 0.5)
+  );
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Typography polish */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin-top: 0;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+thead tr {
+  backdrop-filter: blur(10px);
+}
+
+tbody tr {
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+th,
+td {
+  vertical-align: middle;
+}
+
+/* Form controls */
+input,
+textarea,
+select {
+  border-radius: 1rem;
+  border: 1px solid rgba(34, 211, 238, 0.1);
+  background: rgba(2, 6, 23, 0.64);
+  color: #f8fafc;
+  outline: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: rgba(34, 211, 238, 0.22);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(217, 70, 239, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(217, 70, 239, 0.2),
+    0 0 0 6px rgba(217, 70, 239, 0.06);
+  background: rgba(2, 6, 23, 0.82);
+}
+
+/* Buttons */
+button {
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Cards / glass helpers for non-tailwind fallback */
+.crm-glass {
+  background: rgba(2, 6, 23, 0.52);
+  border: 1px solid rgba(34, 211, 238, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--crm-shadow);
+}
+
+.crm-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.crm-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.08),
+    transparent 28%,
+    transparent 72%,
+    rgba(217, 70, 239, 0.06)
+  );
+}
+
+.crm-neon-border {
+  position: relative;
+}
+
+.crm-neon-border::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.3),
+    rgba(139, 92, 246, 0.22),
+    rgba(217, 70, 239, 0.28)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Glow utilities */
+.crm-glow-cyan {
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.08),
+    0 12px 40px rgba(34, 211, 238, 0.12);
+}
+
+.crm-glow-fuchsia {
+  box-shadow:
+    0 0 0 1px rgba(217, 70, 239, 0.08),
+    0 12px 40px rgba(217, 70, 239, 0.12);
+}
+
+/* Fancy section separators */
+.crm-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(34, 211, 238, 0.3),
+    rgba(217, 70, 239, 0.3),
+    transparent
+  );
+}
+
+/* Code / pre */
+pre,
+code {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Modal enhancement */
+[role="dialog"],
+.crm-modal {
+  animation: crmPopIn 220ms ease;
+}
+
+@keyframes crmPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subtle pulse for techno feel */
+.crm-pulse {
+  animation: crmPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes crmPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(34, 211, 238, 0.08),
+      0 0 0 0 rgba(34, 211, 238, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(217, 70, 239, 0.14),
+      0 0 0 12px rgba(217, 70, 239, 0);
+  }
+}
+
+/* Selection */
+::selection {
+  background: rgba(34, 211, 238, 0.28);
+  color: white;
+}
+
+/* Responsive polish */
+@media (max-width: 1024px) {
+  body {
+    background-size: 34px 34px, 34px 34px, auto, auto, auto;
+  }
+}
+
+@media (max-width: 640px) {
+  body::before {
+    opacity: 0.1;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
